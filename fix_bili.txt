@@ -1,0 +1,21 @@
+# 修复方法：替换第52-57行
+
+将这部分：
+        cmd = [
+            "yt-dlp",
+            "-f", "best[ext=mp4]",  # 下载最高质量的mp4
+            "-o", output_template,
+            "--no-warnings",
+            url
+        ]
+
+替换为：
+        cmd = [
+            "yt-dlp",
+            "-f", "best",  # 下载最高质量的视频 (支持所有格式)
+            "-o", output_template,
+            "--no-warnings",
+            "-R", "5",  # 重试5次
+            url
+        ]
+

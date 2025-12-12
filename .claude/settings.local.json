@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(cat:*)",
+      "Bash(ls:*)",
+      "Bash(where ffmpeg)",
+      "Bash(python -m yt_dlp:*)",
+      "Bash(python:*)",
+      "Bash(wc:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(pip install:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(test:*)",
+      "Bash(curl:*)",
+      "Bash(pkill:*)",
+      "Bash(whisper:*)",
+      "Bash(echo \"\n---\n✅ Web 服务器正在运行\")",
+      "Bash(yt-dlp:*)",
+      "Bash(gh --version:*)",
+      "Bash(git init:*)",
+      "Bash(git config:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}

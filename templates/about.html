@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 - Bili Whisper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <span class="logo">🎬 Bili Whisper</span>
+                <span class="tagline">B站视频快速总结</span>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/">首页</a></li>
+                <li><a href="#about" class="active">关于</a></li>
+                <li><a href="/" onclick="showAPIDoc()">API文档</a></li>
+            </ul>
+        </nav>
+
+        <!-- 主容器 -->
+        <main class="main-content">
+            <!-- 项目简介 -->
+            <section class="card">
+                <h2>关于 Bili Whisper</h2>
+                <p class="subtitle">一个功能完整的B站视频快速总结工具</p>
+
+                <h3>项目简介</h3>
+                <p>
+                    Bili Whisper 是一个专业级的B站视频处理工具，集视频下载、语音识别、智能总结于一身。
+                    它利用最先进的 OpenAI Whisper 模型进行语音识别，支持多种语言和方言，
+                    可以自动将视频转录为文字，并通过 AI 生成高质量的内容摘要。
+                </p>
+
+                <h3>核心特性</h3>
+                <ul style="margin-left: 1.5rem; line-height: 2;">
+                    <li><strong>自动下载</strong> - 支持 B 站所有清晰度的视频下载</li>
+                    <li><strong>语音识别</strong> - 使用 OpenAI Whisper，识别精度 > 95%</li>
+                    <li><strong>AI 摘要</strong> - 支持本地快速摘要和 OpenAI 智能摘要</li>
+                    <li><strong>多模型支持</strong> - 提供 5 种模型选择，速度和准确度可调</li>
+                    <li><strong>GPU 加速</strong> - 支持 NVIDIA GPU 加速，速度提升 10-50 倍</li>
+                    <li><strong>灵活部署</strong> - 支持 CLI、Web API、Docker 等多种方式</li>
+                </ul>
+
+                <h3>技术栈</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                    <div style="background: #f3f4f6; padding: 1rem; border-radius: 8px;">
+                        <strong>后端框架</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: #666;">Flask, Python 3.8+</p>
+                    </div>
+                    <div style="background: #f3f4f6; padding: 1rem; border-radius: 8px;">
+                        <strong>AI 引擎</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: #666;">OpenAI Whisper, PyTorch</p>
+                    </div>
+                    <div style="background: #f3f4f6; padding: 1rem; border-radius: 8px;">
+                        <strong>前端技术</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: #666;">HTML5, CSS3, JavaScript, Axios</p>
+                    </div>
+                    <div style="background: #f3f4f6; padding: 1rem; border-radius: 8px;">
+                        <strong>视频处理</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: #666;">FFmpeg, yt-dlp</p>
+                    </div>
+                    <div style="background: #f3f4f6; padding: 1rem; border-radius: 8px;">
+                        <strong>部署方案</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: #666;">Docker, Docker Compose</p>
+                    </div>
+                    <div style="background: #f3f4f6; padding: 1rem; border-radius: 8px;">
+                        <strong>数据存储</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: #666;">JSON, 本地文件系统</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 功能对比 -->
+            <section class="card">
+                <h3>Whisper 模型对比</h3>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f3f4f6;">
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #d1d5db;">模型</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #d1d5db;">大小</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #d1d5db;">速度</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #d1d5db;">准确度</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #d1d5db;">推荐场景</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 1rem;"><strong>Tiny</strong></td>
+                            <td style="padding: 1rem;">40MB</td>
+                            <td style="padding: 1rem;">⚡⚡⚡ 最快</td>
+                            <td style="padding: 1rem;">⭐⭐</td>
+                            <td style="padding: 1rem;">快速测试</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb; background: #f9fafb;">
+                            <td style="padding: 1rem;"><strong>Base</strong></td>
+                            <td style="padding: 1rem;">140MB</td>
+                            <td style="padding: 1rem;">⚡⚡ 快</td>
+                            <td style="padding: 1rem;">⭐⭐⭐ 中等</td>
+                            <td style="padding: 1rem;"><strong>推荐使用</strong></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 1rem;"><strong>Small</strong></td>
+                            <td style="padding: 1rem;">480MB</td>
+                            <td style="padding: 1rem;">⚡ 中等</td>
+                            <td style="padding: 1rem;">⭐⭐⭐⭐</td>
+                            <td style="padding: 1rem;">质量优先</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 1rem;"><strong>Medium</strong></td>
+                            <td style="padding: 1rem;">1.5GB</td>
+                            <td style="padding: 1rem;">🐢 慢</td>
+                            <td style="padding: 1rem;">⭐⭐⭐⭐⭐</td>
+                            <td style="padding: 1rem;">长视频</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem;"><strong>Large</strong></td>
+                            <td style="padding: 1rem;">2.9GB</td>
+                            <td style="padding: 1rem;">🐢🐢 最慢</td>
+                            <td style="padding: 1rem;">🏆 最好</td>
+                            <td style="padding: 1rem;">最高精度</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 使用指南 -->
+            <section class="card">
+                <h3>快速开始</h3>
+                <p>使用 Web UI 处理视频很简单：</p>
+                <ol style="margin-left: 1.5rem; line-height: 2;">
+                    <li>在顶部输入框粘贴 B 站视频链接</li>
+                    <li>选择 Whisper 模型 (推荐 Base 模型)</li>
+                    <li>(可选) 输入 OpenAI API 密钥以获得更优质的摘要</li>
+                    <li>点击 "开始处理" 按钮</li>
+                    <li>等待处理完成后查看结果</li>
+                    <li>可以复制或下载生成的摘要和转录文本</li>
+                </ol>
+
+                <h3>处理时间参考</h3>
+                <ul style="margin-left: 1.5rem; line-height: 2;">
+                    <li><strong>10分钟视频</strong> (Base模型, CPU): 约 5-10 分钟</li>
+                    <li><strong>30分钟视频</strong> (Base模型, CPU): 约 15-30 分钟</li>
+                    <li><strong>1小时视频</strong> (Base模型, CPU): 约 30分钟-1小时</li>
+                    <li><strong>GPU加速</strong> (NVIDIA): 快 10-50 倍</li>
+                </ul>
+            </section>
+
+            <!-- 常见问题 -->
+            <section class="card">
+                <h3>常见问题 (FAQ)</h3>
+
+                <div style="margin: 1.5rem 0; padding: 1rem; background: #f9fafb; border-radius: 8px;">
+                    <strong style="color: #3b82f6;">Q: 支持哪些视频网站？</strong>
+                    <p style="margin: 0.5rem 0 0 0; color: #666;">A: 主要支持 B 站视频。yt-dlp 也支持数百个其他网站，
+                    如YouTube、Bilibili等。</p>
+                </div>
+
+                <div style="margin: 1.5rem 0; padding: 1rem; background: #f9fafb; border-radius: 8px;">
+                    <strong style="color: #3b82f6;">Q: 需要 OpenAI API 密钥吗？</strong>
+                    <p style="margin: 0.5rem 0 0 0; color: #666;">A: 不需要。本工具提供两种摘要方式：
+                    1) 本地快速摘要（无需API）2) OpenAI 智能摘要（需要API密钥）。</p>
+                </div>
+
+                <div style="margin: 1.5rem 0; padding: 1rem; background: #f9fafb; border-radius: 8px;">
+                    <strong style="color: #3b82f6;">Q: 我的网络很慢怎么办？</strong>
+                    <p style="margin: 0.5rem 0 0 0; color: #666;">A: 可以使用 Tiny 模型快速处理，或选择较小的视频片段。
+                    GPU 加速也会显著提升处理速度。</p>
+                </div>
+
+                <div style="margin: 1.5rem 0; padding: 1rem; background: #f9fafb; border-radius: 8px;">
+                    <strong style="color: #3b82f6;">Q: 数据会被保存吗？</strong>
+                    <p style="margin: 0.5rem 0 0 0; color: #666;">A: 是的。处理结果会以 JSON 格式保存在服务器的
+                    outputs 目录中。你可以随时下载或删除。</p>
+                </div>
+
+                <div style="margin: 1.5rem 0; padding: 1rem; background: #f9fafb; border-radius: 8px;">
+                    <strong style="color: #3b82f6;">Q: 支持哪些语言？</strong>
+                    <p style="margin: 0.5rem 0 0 0; color: #666;">A: Whisper 模型支持多种语言和方言。
+                    当前默认设置为中文，其他语言需要修改配置。</p>
+                </div>
+            </section>
+
+            <!-- 系统要求 -->
+            <section class="card">
+                <h3>系统要求</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <strong style="color: #3b82f6;">最低配置</strong>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 2;">
+                            <li>CPU: 2核以上</li>
+                            <li>内存: 4GB RAM</li>
+                            <li>存储: 3GB+ (Whisper模型)</li>
+                            <li>网络: 稳定的互联网连接</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong style="color: #10b981;">推荐配置</strong>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem; line-height: 2;">
+                            <li>CPU: 4核以上</li>
+                            <li>内存: 8GB+ RAM</li>
+                            <li>GPU: NVIDIA 显卡 (可选)</li>
+                            <li>存储: 50GB+ (视频临时存储)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 联系和支持 -->
+            <section class="card">
+                <h3>支持和反馈</h3>
+                <p>
+                    如果你遇到任何问题或有建议，欢迎：
+                </p>
+                <ul style="margin-left: 1.5rem; line-height: 2;">
+                    <li>📧 提交问题报告</li>
+                    <li>💬 提出功能建议</li>
+                    <li>🔀 贡献代码 (Pull Request)</li>
+                    <li>📖 改进文档</li>
+                </ul>
+
+                <h3>许可证</h3>
+                <p>
+                    MIT License - 完全开源，自由使用和修改。
+                    依赖项：OpenAI Whisper、yt-dlp、FFmpeg 等也均为开源项目。
+                </p>
+
+                <h3>致谢</h3>
+                <p>
+                    本项目基于以下优秀的开源项目：
+                </p>
+                <ul style="margin-left: 1.5rem; line-height: 2;">
+                    <li><strong>OpenAI Whisper</strong> - 语音识别引擎</li>
+                    <li><strong>yt-dlp</strong> - 视频下载工具</li>
+                    <li><strong>FFmpeg</strong> - 多媒体处理</li>
+                    <li><strong>Flask</strong> - Web 框架</li>
+                    <li><strong>PyTorch</strong> - 深度学习框架</li>
+                </ul>
+            </section>
+
+            <!-- 版本信息 -->
+            <section class="card" style="text-align: center; background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05)); border-left: 4px solid #3b82f6;">
+                <h3>Bili Whisper</h3>
+                <p style="margin: 0.5rem 0;">版本: 1.0.0</p>
+                <p style="margin: 0.5rem 0;">许可证: MIT</p>
+                <p style="margin: 0.5rem 0;">🎬 B站视频快速总结工具 🎬</p>
+                <p style="margin: 1rem 0 0 0; color: #666; font-size: 0.9rem;">
+                    Made with ❤️ by developers who love video processing
+                </p>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>© 2024 Bili Whisper |
+                <a href="/">主页</a> |
+                <a href="#about">关于</a> |
+                <a href="#">API文档</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "api_key": "",
+  "base_url": "http://localhost:5001",
+  "default_model": "base",
+  "downloaded_models": [
+    "base"
+  ],
+  "auto_save_models": true,
+  "llm_enabled": true,
+  "llm_api_key": "sk-37f18d65536a41ac920b391d6b4b5b34",
+  "llm_base_url": "https://api.deepseek.com",
+  "llm_model": "deepseek-chat"
+}

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bili Whisper - B站视频快速总结</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/axios@0.27.2/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <span class="logo">🎬 Bili Whisper</span>
+                <span class="tagline">B站视频快速总结</span>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#" class="active">首页</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#" onclick="showAPIDoc()">API文档</a></li>
+                <li><a href="#" onclick="showSettings()" style="color: #FF6B6B;">⚙️ 设置</a></li>
+            </ul>
+        </nav>
+
+        <!-- 主容器 -->
+        <main class="main-content">
+            <!-- 输入区域 -->
+            <section class="input-section">
+                <div class="card">
+                    <h2>处理B站视频</h2>
+                    <p class="subtitle">输入视频链接，自动进行语音识别和摘要生成</p>
+
+                    <form id="processForm" class="form">
+                        <!-- URL输入 -->
+                        <div class="form-group">
+                            <label for="videoUrl">视频链接 *</label>
+                            <input
+                                type="text"
+                                id="videoUrl"
+                                class="form-control"
+                                placeholder="例如: https://www.bilibili.com/video/BV1xx411c7mD"
+                                required
+                            >
+                            <small class="help-text">支持B站视频链接 (BV号或AV号)</small>
+                        </div>
+
+                        <!-- 模型选择 -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="modelSelect">Whisper模型</label>
+                                <select id="modelSelect" class="form-control">
+                                    <option value="base" selected>Base (推荐) - 快速且准确</option>
+                                    <option value="tiny">Tiny - 最快</option>
+                                    <option value="small">Small - 更准确</option>
+                                    <option value="medium">Medium - 很准确</option>
+                                    <option value="large">Large - 最准确</option>
+                                </select>
+                                <small class="help-text" id="modelInfo"></small>
+                            </div>
+                        </div>
+
+                        <!-- 按钮 -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-icon">▶️</span> 开始处理
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                清除
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 进度和结果区域 -->
+            <section class="results-section">
+                <!-- 任务进度 -->
+                <div id="progressContainer" class="card progress-card" style="display: none;">
+                    <h3>处理进度</h3>
+                    <div class="progress-info">
+                        <div class="progress-stage" id="currentStage">初始化中...</div>
+                        <div class="progress-bar">
+                            <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-percent" id="progressPercent">0%</div>
+                    </div>
+                    <div class="spinner"></div>
+                </div>
+
+                <!-- 结果显示 -->
+                <div id="resultContainer" class="card result-card" style="display: none;">
+                    <div class="result-header">
+                        <h3 id="resultTitle">处理完成</h3>
+                        <button class="btn-close" onclick="clearResults()">✕</button>
+                    </div>
+
+                    <!-- 基本信息 -->
+                    <div class="result-info">
+                        <div class="info-item">
+                            <span class="label">视频标题:</span>
+                            <span id="resultVideoTitle">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">转录长度:</span>
+                            <span id="resultTranscriptLen">0</span> 字
+                        </div>
+                        <div class="info-item">
+                            <span class="label">摘要长度:</span>
+                            <span id="resultSummaryLen">0</span> 字
+                        </div>
+                    </div>
+
+                    <!-- 摘要标签 -->
+                    <div class="result-tabs">
+                        <button class="tab-btn active" onclick="switchTab('summary')">📝 摘要</button>
+                        <button class="tab-btn" onclick="switchTab('transcript')">📄 转录</button>
+                    </div>
+
+                    <!-- 摘要内容 -->
+                    <div id="summaryTab" class="tab-content active">
+                        <div class="content-box">
+                            <p id="resultSummary" class="content-text"></p>
+                        </div>
+                    </div>
+
+                    <!-- 转录内容 -->
+                    <div id="transcriptTab" class="tab-content">
+                        <div class="content-box">
+                            <p id="resultTranscript" class="content-text"></p>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="result-actions">
+                        <button class="btn btn-info" onclick="copyToClipboard('summary')">
+                            📋 复制摘要
+                        </button>
+                        <button class="btn btn-info" onclick="copyToClipboard('transcript')">
+                            📋 复制转录
+                        </button>
+                        <button class="btn btn-success" onclick="downloadResult()">
+                            💾 下载结果
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 错误提示 -->
+                <div id="errorContainer" class="card error-card" style="display: none;">
+                    <div class="error-header">
+                        <h3>❌ 处理失败</h3>
+                        <button class="btn-close" onclick="clearResults()">✕</button>
+                    </div>
+                    <p id="errorMessage" class="error-text"></p>
+                </div>
+
+                <!-- 任务列表 -->
+                <div id="tasksContainer" class="card tasks-card" style="display: none;">
+                    <h3>处理任务历史</h3>
+                    <div id="tasksList" class="tasks-list"></div>
+                </div>
+            </section>
+
+            <!-- 系统信息卡片 -->
+            <section class="info-section">
+                <div class="card" id="systemInfoCard">
+                    <h3>⚙️ 系统信息</h3>
+                    <div class="system-info-grid">
+                        <div class="info-item">
+                            <span class="label">GPU 加速:</span>
+                            <span id="cudaStatus">检测中...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">下载速度:</span>
+                            <span id="downloadSpeed">准备中...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">缓存文件:</span>
+                            <button class="btn btn-info btn-sm" onclick="openCacheFolder()">📂 打开缓存</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 模型信息卡片 -->
+            <section class="info-section">
+                <div class="card info-card">
+                    <h3>💡 快速提示</h3>
+                    <ul class="tips-list">
+                        <li><strong>存储:</strong> 首次使用会自动下载 Whisper 模型 (140MB-2.9GB)</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>© 2024 Bili Whisper |
+                <a href="#">GitHub</a> |
+                <a href="#">文档</a> |
+                <a href="#">API</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- API文档模态框 -->
+    <div id="apiDocModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>API 文档</h2>
+                <button class="modal-close" onclick="closeAPIDoc()">✕</button>
+            </div>
+            <div class="modal-body">
+                <h3>处理视频 API</h3>
+                <pre><code>POST /api/process
+Content-Type: application/json
+
+{
+  "url": "https://www.bilibili.com/video/BV...",
+  "model": "base",
+  "api_key": "sk-..."  // 可选
+}</code></pre>
+
+                <h3>获取任务状态 API</h3>
+                <pre><code>GET /api/task/&lt;task_id&gt;</code></pre>
+
+                <h3>获取所有模型 API</h3>
+                <pre><code>GET /api/models</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置面板模态框 -->
+    <div id="settingsModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>⚙️ 设置</h2>
+                <button class="modal-close" onclick="closeSettings()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>API 配置</h3>
+                    <div class="form-group">
+                        <label for="apiKeyInput">OpenAI API 密钥 (可选)</label>
+                        <input
+                            type="password"
+                            id="apiKeyInput"
+                            class="form-control"
+                            placeholder="sk-..."
+                        >
+                        <small class="help-text">用于更好的文本总结。不输入也可以使用本地总结</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="baseUrlInput">Base URL</label>
+                        <input
+                            type="text"
+                            id="baseUrlInput"
+                            class="form-control"
+                            placeholder="http://localhost:5001"
+                        >
+                        <small class="help-text">API 服务地址</small>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>⚙️ LLM 配置 (用于文本总结)</h3>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="llmEnabledCheckbox">
+                        <label for="llmEnabledCheckbox">启用外部 LLM API 进行总结</label>
+                    </div>
+                    <small class="help-text">启用后，将使用配置的 LLM API 进行文本总结，否则使用本地方法</small>
+
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <label for="llmApiKeyInput">LLM API 密钥 (可选)</label>
+                        <input
+                            type="password"
+                            id="llmApiKeyInput"
+                            class="form-control"
+                            placeholder="sk-... (DeepSeek / OpenAI 密钥)"
+                        >
+                        <small class="help-text">LLM API 密钥。支持 DeepSeek、OpenAI 等</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="llmBaseUrlInput">LLM Base URL</label>
+                        <input
+                            type="text"
+                            id="llmBaseUrlInput"
+                            class="form-control"
+                            placeholder="https://api.deepseek.com 或 https://api.openai.com/v1"
+                        >
+                        <small class="help-text">API 服务地址。默认: https://api.openai.com/v1 (OpenAI)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="llmModelInput">LLM 模型名称</label>
+                        <input
+                            type="text"
+                            id="llmModelInput"
+                            class="form-control"
+                            placeholder="deepseek-chat 或 gpt-3.5-turbo"
+                        >
+                        <small class="help-text">模型名称。DeepSeek: deepseek-chat, OpenAI: gpt-3.5-turbo</small>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>模型设置</h3>
+                    <div class="form-group">
+                        <label for="defaultModelSelect">默认模型</label>
+                        <select id="defaultModelSelect" class="form-control">
+                            <option value="tiny">Tiny - 最快</option>
+                            <option value="base" selected>Base - 推荐</option>
+                            <option value="small">Small - 更准确</option>
+                            <option value="medium">Medium - 很准确</option>
+                            <option value="large">Large - 最准确</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>已下载的模型</label>
+                        <div id="downloadedModelsContainer" class="models-container">
+                            <!-- 动态生成 -->
+                        </div>
+                        <small class="help-text">选中已下载的模型，下次可直接使用</small>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>其他选项</h3>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="autoSaveModels" checked>
+                        <label for="autoSaveModels">自动保存已使用的模型</label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="loadSettings()">重置</button>
+                    <button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载脚本 -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

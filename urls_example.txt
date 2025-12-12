@@ -1,0 +1,6 @@
+# 示例URL文件 - 用于批量处理
+# 每行一个B站视频URL
+
+https://www.bilibili.com/video/BV1xx411c7mD
+https://www.bilibili.com/video/BV2xx411c7mD
+https://www.bilibili.com/video/BV3xx411c7mD

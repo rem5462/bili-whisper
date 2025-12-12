@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  bili-whisper:
+    build: .
+    image: bili-whisper:latest
+    container_name: bili-whisper
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./outputs:/app/outputs
+      - ./downloads:/app/downloads
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - FLASK_ENV=production
+    command: python app.py
